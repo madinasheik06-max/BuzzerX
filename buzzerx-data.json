@@ -1,0 +1,88 @@
+{
+  "batches": [
+    {
+      "id": "batch-1",
+      "name": "Batch 1",
+      "participants": [
+        {
+          "id": "17981846099349ibj82",
+          "name": "lkjhg",
+          "college": "qwert",
+          "rollNo": "0987654",
+          "batchId": "batch-1",
+          "registeredAt": "2026-12-25T07:43:29.934Z"
+        }
+      ],
+      "questions": [
+        {
+          "questionNumber": 1,
+          "active": false,
+          "startedAt": "2026-12-25T07:44:46.726Z",
+          "deadline": 1798184716726,
+          "presses": [],
+          "finishedAt": "2026-12-25T07:45:07.590Z"
+        }
+      ],
+      "currentRound": {
+        "questionNumber": 1,
+        "active": false,
+        "startedAt": "2026-12-25T07:44:46.726Z",
+        "deadline": 1798184716726,
+        "presses": [],
+        "finishedAt": "2026-12-25T07:45:07.590Z"
+      }
+    },
+    {
+      "id": "batch-2",
+      "name": "Batch 2",
+      "participants": [
+        {
+          "id": "1798184729070k9ukhi",
+          "name": "lkjhg",
+          "college": "qwert",
+          "rollNo": "0987654",
+          "batchId": "batch-2",
+          "registeredAt": "2026-12-25T07:45:29.070Z"
+        }
+      ],
+      "questions": [
+        {
+          "questionNumber": 1,
+          "active": false,
+          "startedAt": "2026-12-25T07:45:11.702Z",
+          "deadline": 1798184741702,
+          "presses": [
+            {
+              "rank": 1,
+              "participantId": "1798184729070k9ukhi",
+              "name": "lkjhg",
+              "college": "qwert",
+              "rollNo": "0987654",
+              "pressedAt": "2026-12-25T07:45:31.097Z"
+            }
+          ],
+          "finishedAt": "2026-12-25T07:45:41.702Z"
+        }
+      ],
+      "currentRound": {
+        "questionNumber": 1,
+        "active": false,
+        "startedAt": "2026-12-25T07:45:11.702Z",
+        "deadline": 1798184741702,
+        "presses": [
+          {
+            "rank": 1,
+            "participantId": "1798184729070k9ukhi",
+            "name": "lkjhg",
+            "college": "qwert",
+            "rollNo": "0987654",
+            "pressedAt": "2026-12-25T07:45:31.097Z"
+          }
+        ],
+        "finishedAt": "2026-12-25T07:45:41.702Z"
+      }
+    }
+  ],
+  "activeBatchId": "batch-2",
+  "nextBatchNumber": 3
+}

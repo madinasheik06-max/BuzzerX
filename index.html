@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BuzzerX | Smart Buzzer Management</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="brand">🔔 Buzzer<span>X</span></div>
+  <div class="nav-right">
+    <span id="connectionStatus">Connecting...</span>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- PARTICIPANT SIDE -->
+  <section id="participantPage" class="participant-column">
+    <div class="hero">
+      <p class="eyebrow">REAL-TIME SMART BUZZER MANAGEMENT</p>
+      <h1>Think Fast.<br><span>Press First.</span></h1>
+      <p>Register and participate in the live buzzer competition.</p>
+    </div>
+
+    <div class="panel" id="registrationForm">
+      <div class="section-icon">♙</div>
+      <p class="eyebrow">PARTICIPANT PORTAL</p>
+      <h2>Participant Registration</h2>
+      <p class="muted">Enter your details to join the competition.</p>
+
+      <label for="playerName">Full Name</label>
+      <input id="playerName" type="text" placeholder="Enter your full name">
+
+      <label for="collegeName">College Name</label>
+      <input id="collegeName" type="text" placeholder="Enter your college name">
+
+      <label for="rollNumber">Roll Number</label>
+      <input id="rollNumber" type="text" placeholder="Enter your roll number">
+
+      <button class="primary-btn full" id="registerBtn">Register Now</button>
+      <p id="registrationMessage" class="message"></p>
+    </div>
+
+    <div class="panel hidden" id="registeredInfo">
+      <p class="eyebrow">PARTICIPANT PORTAL</p>
+      <h2>Welcome, <span id="welcomeName"></span>!</h2>
+      <p class="muted">You are registered for:</p>
+      <h3 id="participantBatch">Batch 1</h3>
+
+      <div class="question-area">
+        <p class="eyebrow">CURRENT QUESTION</p>
+        <h2 id="questionNumber">Waiting for Admin</h2>
+        <div class="timer" id="timer">00</div>
+        <p id="gameMessage">Waiting for admin to enable the buzzer.</p>
+        <button class="buzzer-btn" id="buzzerBtn" disabled>BUZZ!</button>
+        <h3 id="myRank"></h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMIN LOGIN SIDE -->
+  <section id="adminLoginPage" class="admin-column">
+    <div class="login-panel">
+      <div class="admin-icon">✦</div>
+      <p class="eyebrow">ADMINISTRATION PORTAL</p>
+      <h1>Admin Login</h1>
+      <p class="muted">Sign in to manage your buzzer event.</p>
+
+      <label for="adminEmail">Email Address</label>
+      <input type="email" id="adminEmail" placeholder="Enter admin email">
+
+      <label for="adminPassword">Password</label>
+      <input type="password" id="adminPassword" placeholder="Enter password">
+
+      <button class="primary-btn full" id="adminLoginBtn">Sign In</button>
+      <p id="adminMessage" class="message"></p>
+
+      <div class="secure-note">
+        <span>🔒</span> Authorized administrators only
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMIN DASHBOARD -->
+  <section id="adminDashboard" class="hidden dashboard-section">
+
+    <div class="dashboard-heading">
+      <div>
+        <p class="eyebrow">BUZZERX CONTROL CENTER</p>
+        <h1>Admin Dashboard</h1>
+        <p class="muted">Manage participants, questions and batches.</p>
+      </div>
+      <button class="outline-btn" id="logoutBtn">Logout</button>
+    </div>
+
+    <div class="panel">
+      <div class="row-between">
+        <div>
+          <h2>Batch Management</h2>
+          <p class="muted">Current Batch: <strong id="currentBatchLabel">Batch 1</strong></p>
+        </div>
+        <button class="primary-btn" id="newBatchBtn">+ Start New Batch</button>
+      </div>
+
+      <label for="batchSelector">Select Batch</label>
+      <select id="batchSelector"></select>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <p>Registered Participants</p>
+        <h2 id="registeredCount">0</h2>
+      </div>
+      <div class="stat-card">
+        <p>Participants Pressed</p>
+        <h2 id="pressedCount">0</h2>
+      </div>
+      <div class="stat-card">
+        <p>Current Question</p>
+        <h2 id="adminQuestion">0</h2>
+      </div>
+    </div>
+
+    <div class="panel control-panel">
+      <div>
+        <h2>Question Control</h2>
+        <p class="muted">Enable the buzzer for 30 seconds.</p>
+      </div>
+      <button class="primary-btn" id="enableBtn">Enable Buzzer – 30 Seconds</button>
+    </div>
+
+    <div class="panel">
+      <h2>Registered Participants</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th><th>Name</th><th>College</th><th>Roll Number</th>
+            </tr>
+          </thead>
+          <tbody id="participantsTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Live Press Order</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th><th>Name</th><th>College</th>
+              <th>Roll Number</th><th>Press Time</th>
+            </tr>
+          </thead>
+          <tbody id="pressesTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Question History</h2>
+      <div id="historyList"></div>
+      <button class="outline-btn" id="downloadBtn">Download CSV Report</button>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 BuzzerX. Smart Buzzer Management System.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

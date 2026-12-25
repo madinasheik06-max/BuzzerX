@@ -1,0 +1,413 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --navy: #14213d;
+  --blue: #4263eb;
+  --purple: #7866e8;
+  --background: #f5f7fc;
+  --text: #202b43;
+  --muted: #78839a;
+  --border: #e7eaf2;
+  --white: #ffffff;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.navbar {
+  min-height: 76px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.brand span {
+  color: var(--blue);
+}
+
+#connectionStatus {
+  font-size: 13px;
+  color: #16a36a;
+  font-weight: 700;
+}
+
+.container {
+  width: min(1200px, 92%);
+  margin: 40px auto 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 28px;
+}
+
+.participant-column,
+.admin-column {
+  min-width: 0;
+}
+
+.hero {
+  text-align: center;
+  padding: 25px 10px 30px;
+}
+
+.eyebrow {
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  margin-bottom: 14px;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 4vw, 53px);
+  line-height: 1.12;
+  color: var(--navy);
+  margin-bottom: 17px;
+}
+
+.hero h1 span {
+  color: var(--blue);
+}
+
+.hero > p:last-child {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.panel,
+.login-panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 28px;
+  box-shadow: 0 8px 30px rgba(23, 33, 58, 0.045);
+}
+
+.panel h2,
+.login-panel h1 {
+  font-size: 22px;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.section-icon,
+.admin-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  margin-bottom: 22px;
+  font-size: 23px;
+  color: white;
+  background: linear-gradient(135deg, var(--blue), #7890f5);
+}
+
+.admin-icon {
+  background: linear-gradient(135deg, var(--purple), #a18df2);
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 16px 0 8px;
+  color: var(--text);
+}
+
+input,
+select {
+  display: block;
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  outline: none;
+  background: #fbfcff;
+  color: var(--text);
+  font-size: 14px;
+  font-family: inherit;
+  transition: 0.2s;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(66, 99, 235, 0.1);
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 700;
+  transition: 0.2s;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.primary-btn {
+  background: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 14px 18px;
+  font-size: 13px;
+}
+
+.primary-btn:hover:not(:disabled) {
+  background: #304fd0;
+  transform: translateY(-1px);
+}
+
+.full {
+  width: 100%;
+  margin-top: 22px;
+}
+
+.outline-btn {
+  background: white;
+  color: var(--blue);
+  border: 1px solid #dce3ff;
+  border-radius: 9px;
+  padding: 11px 17px;
+}
+
+.outline-btn:hover {
+  background: #f1f4ff;
+}
+
+.login-panel {
+  margin-top: 25px;
+  min-height: 440px;
+  padding: 32px;
+}
+
+.login-panel h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.secure-note {
+  text-align: center;
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.message {
+  margin-top: 13px;
+  font-size: 13px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.question-area {
+  background: #f6f8ff;
+  border: 1px solid #e8ecff;
+  border-radius: 14px;
+  padding: 25px 15px;
+  text-align: center;
+  margin-top: 22px;
+}
+
+.question-area h2 {
+  margin-bottom: 12px;
+}
+
+.timer {
+  font-size: 66px;
+  font-weight: 800;
+  color: var(--blue);
+  margin: 10px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+#gameMessage {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 12px 0 20px;
+}
+
+.buzzer-btn {
+  width: 155px;
+  height: 155px;
+  border-radius: 50%;
+  border: 9px solid #e2e8ff;
+  background: linear-gradient(145deg, #5578ff, #354fda);
+  color: white;
+  font-size: 25px;
+  font-weight: 900;
+  box-shadow: 0 10px 25px rgba(66, 99, 235, 0.25);
+}
+
+.buzzer-btn:not(:disabled):hover {
+  transform: scale(1.05);
+}
+
+#myRank {
+  color: var(--blue);
+  margin-top: 20px;
+}
+
+.dashboard-section {
+  grid-column: 1 / -1;
+}
+
+.dashboard-heading,
+.row-between,
+.control-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.dashboard-heading {
+  margin-bottom: 25px;
+}
+
+.dashboard-heading h1 {
+  font-size: 32px;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 22px 0;
+}
+
+.stat-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 23px;
+  box-shadow: 0 6px 20px rgba(23, 33, 58, 0.04);
+}
+
+.stat-card p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.stat-card h2 {
+  color: var(--blue);
+  font-size: 30px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 18px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 570px;
+  text-align: left;
+}
+
+th {
+  background: #f6f8ff;
+  color: #64708a;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+th,
+td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+td {
+  color: #39445b;
+}
+
+#historyList {
+  margin: 15px 0 22px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+}
+
+footer {
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  border-top: 1px solid var(--border);
+  background: white;
+}
+
+@media (max-width: 760px) {
+  .container {
+    grid-template-columns: 1fr;
+    width: 92%;
+    margin-top: 20px;
+  }
+
+  .hero {
+    padding: 20px 10px 25px;
+  }
+
+  .login-panel {
+    margin-top: 0;
+    min-height: auto;
+  }
+
+  .dashboard-section {
+    grid-column: auto;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-heading,
+  .row-between,
+  .control-panel {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-heading h1 {
+    font-size: 27px;
+  }
+}
